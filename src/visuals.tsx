@@ -58,12 +58,12 @@ export function QuestionFigure({ figure, language }: { figure: Figure; language:
   const yMax = Math.max(...figure.series.flatMap(s => s.y))
   const xPosition = (x: number) => left + (right - left) * (x - xMin) / (xMax - xMin)
   const yPosition = (y: number) => bottom - (bottom - top) * y / yMax
-  const colors = ['#216b5e', '#8c5506']
+  const colors = ['var(--chart-a)', 'var(--chart-b)']
   return <figure className="figure">
     <figcaption>{figure.caption}</figcaption>
     <svg viewBox="0 0 520 225" role="img" aria-label={figure.caption}>
       {[0, 0.25, 0.5, 0.75, 1].map(f => <g key={f}>
-        <line x1={left} x2={right} y1={yPosition(f * yMax)} y2={yPosition(f * yMax)} stroke="#cfded7" />
+        <line x1={left} x2={right} y1={yPosition(f * yMax)} y2={yPosition(f * yMax)} stroke="var(--line)" />
         <text x={left - 8} y={yPosition(f * yMax) + 5} textAnchor="end">{(f * yMax).toLocaleString(language)}</text>
       </g>)}
       {figure.x.map(x => <text key={x} x={xPosition(x)} y={bottom + 16} textAnchor="middle">{x}</text>)}

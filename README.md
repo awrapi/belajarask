@@ -40,6 +40,10 @@ Untuk Chromium bawaan Playwright, instal browser dengan `npx playwright install 
 - **Simulasi akhir** memakai bank tersendiri, dengan lima soal per bab dan durasi yang bisa disetel. Timer mengikuti timestamp yang tersimpan, termasuk saat halaman dimuat ulang. Skor awal dipertahankan saat simulasi diulang.
 - **Review kesalahan dan penanda** menampilkan pembahasan serta menyediakan uji ulang soal latihan. Riwayat percobaan pertama dan jawaban pengulangan tetap tersimpan.
 
+**Waktu per soal** mencatat durasi saat soal aktif di tab yang digunakan. Waktu dijumlahkan saat kembali ke soal dan berhenti setelah jawaban latihan dikunci atau simulasi dikumpulkan. Durasi yang tercatat tampil pada pembahasan hasil sesi.
+
+Beberapa orang dapat memakai URL yang sama secara bersamaan. Progres tersimpan di profil browser masing-masing. Dua tab pada URL yang sama dalam satu profil browser berbagi progres yang sama.
+
 Akurasi latihan memakai jumlah benar dibagi jawaban terkunci. Cakupan memakai soal unik yang dicoba dibagi total soal latihan. Skor simulasi menghitung jawaban kosong sebagai nol. Indikasi kesiapan mengikuti ambang belajar yang ditampilkan di dashboard. Ambang tersebut bukan kebijakan penilaian IPB.
 
 ## Materi dan bank soal

@@ -1,9 +1,9 @@
-import { StrictMode, useEffect, useMemo, useRef, useState } from 'react'
+import { StrictMode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { bank } from './bank.ts'
 import { chapters, difficultyNames } from './catalog.ts'
 import type { Difficulty, Question } from './catalog.ts'
-import { emptyState, expired, finish, firstAttempts, grade, lockAnswer, makeSession, mixedPool, recordAnswer, restore, weaknessPool } from './engine.ts'
+import { emptyState, expired, finish, firstAttempts, grade, lockAnswer, makeSession, mixedPool, questionElapsed, recordAnswer, recordQuestionTime, restore, weaknessPool } from './engine.ts'
 import type { Attempt, Confidence, Mode, Session, State } from './engine.ts'
 import { figures, QuestionFigure } from './visuals.tsx'
 import './style.css'
@@ -16,8 +16,11 @@ const letters = ['A', 'B', 'C', 'D']
 const modeNames = { chapter: 'Latihan bab', mixed: 'Latihan campuran', weakness: 'Penguatan materi', retry: 'Uji ulang', exam: 'Simulasi UAS' }
 const confidenceNames = { guess: 'Menebak', unsure: 'Masih ragu', high: 'Sangat yakin' }
 const views = [
-  ['home', 'Ringkasan', '▦'], ['practice', 'Latihan', '▤'], ['exam', 'Simulasi', '◷'],
-  ['review', 'Kesalahan', '↺'], ['saved', 'Penanda', '☆'],
+  ['home', 'Ringkasan', 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
+  ['practice', 'Latihan', 'M12 5c-2.5-2-6-2-9-1v15c3-1 6.5-1 9 1 2.5-2 6-2 9-1V4c-3-1-6.5-1-9 1z M12 5v15'],
+  ['exam', 'Simulasi', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2'],
+  ['review', 'Kesalahan', 'M4 11a8 8 0 1 1 1.8 6 M4 4v7h7 M12 8v4l3 2'],
+  ['saved', 'Penanda', 'M6 3h12v18l-6-4-6 4z'],
 ] as const
 type View = typeof views[number][0] | 'quiz' | 'result'
 
@@ -58,6 +61,11 @@ function App() {
   const [confirmation, setConfirmation] = useState<{ text: string; action: () => void } | null>(null)
   const main = useRef<HTMLElement>(null)
   const modal = useRef<HTMLDialogElement>(null)
+  const questionClock = useRef<{ sessionId: string; questionId: string; startedAt: number } | null>(null)
+  const clockSession = state.active
+  const currentQuestionId = clockSession?.items[clockSession.index]?.questionId
+  const timedQuestionId = view === 'quiz' && !confirmation && clockSession?.finishedAt === null &&
+    currentQuestionId && !clockSession.locked.includes(currentQuestionId) ? currentQuestionId : undefined
 
   function update(change: (old: State) => State) {
     const old = stateRef.current
@@ -74,6 +82,7 @@ function App() {
   }
 
   function navigate(next: View) {
+    if (next !== 'quiz') pauseQuestionClock()
     setView(next)
     setNotice('')
     requestAnimationFrame(() => {
@@ -81,6 +90,48 @@ function App() {
       window.scrollTo(0, 0)
     })
   }
+
+  function pauseQuestionClock(now = Date.now()) {
+    const running = questionClock.current
+    questionClock.current = null
+    if (running) update(old => recordQuestionTime(old, running.sessionId, running.questionId, running.startedAt, now))
+  }
+
+  const readQuestionClock = useCallback((sessionId: string, questionId: string) => {
+    const active = stateRef.current.active
+    if (!active || active.id !== sessionId) return 0
+    const running = questionClock.current
+    const since = running?.sessionId === sessionId && running.questionId === questionId ? running.startedAt : undefined
+    return questionElapsed(active, questionId, since)
+  }, [])
+
+  useEffect(() => {
+    const sessionId = clockSession?.id
+    if (!sessionId || !timedQuestionId) return
+    function startClock() {
+      if (document.hidden || !document.hasFocus() || !sessionId || !timedQuestionId || questionClock.current) return
+      const session = stateRef.current.active
+      if (session?.id !== sessionId || session.items[session.index]?.questionId !== timedQuestionId ||
+        session.finishedAt !== null || expired(session) || session.locked.includes(timedQuestionId)) return
+      questionClock.current = { sessionId, questionId: timedQuestionId, startedAt: Date.now() }
+    }
+    const pause = () => pauseQuestionClock()
+    const onVisibility = () => document.hidden ? pause() : startClock()
+    startClock()
+    window.addEventListener('focus', startClock)
+    window.addEventListener('blur', pause)
+    window.addEventListener('pagehide', pause)
+    window.addEventListener('pageshow', startClock)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      pause()
+      window.removeEventListener('focus', startClock)
+      window.removeEventListener('blur', pause)
+      window.removeEventListener('pagehide', pause)
+      window.removeEventListener('pageshow', startClock)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [clockSession?.id, timedQuestionId])
 
   useEffect(() => {
     if (initial.error) return
@@ -108,7 +159,10 @@ function App() {
   }, [])
 
   function finishSession(expectedId: string, timedOut = false) {
-    const next = update(old => old.active?.id === expectedId ? finish(old, lookup) : old)
+    if (stateRef.current.active?.id !== expectedId) return
+    const stamp = Date.now()
+    pauseQuestionClock(stamp)
+    const next = update(old => finish(old, lookup, stamp))
     if (next.active?.id !== expectedId || next.active.finishedAt === null) return
     setResult(next.active)
     setConfirmation(null)
@@ -161,6 +215,7 @@ function App() {
       finishSession(session.id)
       return
     }
+    pauseQuestionClock()
     setConfirmation({
       text: blank ? `Masih ada ${blank} soal kosong. Kumpulkan sesi sekarang?` : 'Kumpulkan seluruh jawaban simulasi?',
       action: () => finishSession(session.id),
@@ -202,12 +257,18 @@ function App() {
     <a className="skip" href="#main">Langsung ke isi</a>
     <aside className="sidebar">
       <button className="brand" onClick={() => navigate('home')} aria-label="ASK, kembali ke ringkasan">
-        <span className="brand-mark" aria-hidden="true">◇</span><span>ASK</span>
+        <span className="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+            <path d="m3 8 9-5 9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5" />
+          </svg>
+        </span><span>ASK</span>
       </button>
       <nav aria-label="Menu utama">
         {views.map(([id, label, icon]) => <button key={id} type="button" onClick={() => navigate(id)}
           aria-current={view === id ? 'page' : undefined}>
-          <span className="nav-icon" aria-hidden="true">{icon}</span><span>{label}</span>
+          <svg className="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"><path d={icon} /></svg>
+          <span>{label}</span>
         </button>)}
       </nav>
       <span className="side-foot">GFM · IPB</span>
@@ -285,9 +346,17 @@ function App() {
         bookmarks={state.bookmarks}
         onBookmark={bookmark}
         onPick={(questionId, answer) => update(old => old.active?.id === active.id ? recordAnswer(old, questionId, answer) : old)}
-        onLock={questionId => update(old => old.active?.id === active.id ? lockAnswer(old, questionId, lookup) : old)}
+        readQuestionClock={readQuestionClock}
+        onLock={questionId => {
+          pauseQuestionClock()
+          update(old => old.active?.id === active.id ? lockAnswer(old, questionId, lookup) : old)
+        }}
         onSubmit={() => requestSubmit(active)}
-        onMove={index => update(old => old.active?.id === active.id ? { ...old, active: { ...old.active, index } } : old)}
+        onMove={index => {
+          if (index === stateRef.current.active?.index) return
+          pauseQuestionClock()
+          update(old => old.active?.id === active.id ? { ...old, active: { ...old.active, index } } : old)
+        }}
         onFlag={id => update(old => old.active?.id === active.id ? { ...old, active: { ...old.active, flags: toggle(old.active.flags, id) } } : old)}
       />}
       {view === 'result' && result && <Result
@@ -431,8 +500,26 @@ function Explanation({ question, selected, order }: { question: Question; select
   </section>
 }
 
-function Quiz({ session, now, first, bookmarks, onBookmark, onPick, onLock, onMove, onFlag, onSubmit }: {
+function QuestionTimer({ sessionId, questionId, locked, stored, read }: {
+  sessionId: string; questionId: string; locked: boolean; stored: number
+  read: (sessionId: string, questionId: string) => number
+}) {
+  const [seconds, setSeconds] = useState(() => Math.floor(stored / 1000))
+  useEffect(() => {
+    if (locked) return
+    const tick = () => setSeconds(Math.floor(read(sessionId, questionId) / 1000))
+    tick()
+    const id = window.setInterval(tick, 250)
+    return () => clearInterval(id)
+  }, [sessionId, questionId, locked, read])
+  return <span className="question-timer" role="timer" aria-label="Waktu soal" aria-live="off">
+    <span>Waktu soal</span><strong>{duration(locked ? Math.floor(stored / 1000) : seconds)}</strong>
+  </span>
+}
+
+function Quiz({ session, now, first, bookmarks, readQuestionClock, onBookmark, onPick, onLock, onMove, onFlag, onSubmit }: {
   session: Session; now: number; first: ReadonlyMap<string, Attempt>; bookmarks: string[]
+  readQuestionClock: (sessionId: string, questionId: string) => number
   onBookmark: (id: string) => void; onPick: (id: string, answer: { optionId: string; confidence?: Confidence }) => void
   onLock: (id: string) => void; onMove: (index: number) => void; onFlag: (id: string) => void; onSubmit: () => void
 }) {
@@ -452,7 +539,16 @@ function Quiz({ session, now, first, bookmarks, onBookmark, onPick, onLock, onMo
     onPick(question.id, { optionId, confidence })
   }
 
-  useEffect(() => { questionHeading.current?.focus({ preventScroll: true }) }, [question.id])
+  useEffect(() => {
+    const heading = questionHeading.current
+    if (!heading) return
+    heading.focus({ preventScroll: true })
+    const rect = heading.getBoundingClientRect()
+    if (rect.top < 0 || rect.bottom > window.innerHeight) {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      heading.scrollIntoView({ block: 'start', behavior: reducedMotion ? 'auto' : 'smooth' })
+    }
+  }, [question.id])
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.repeat || document.querySelector('dialog[open]') ||
@@ -472,10 +568,12 @@ function Quiz({ session, now, first, bookmarks, onBookmark, onPick, onLock, onMo
       {session.deadline !== null && <output className="timer" aria-label="Sisa waktu">{duration(Math.max(0, Math.ceil((session.deadline - now) / 1000)))}</output>}
     </div>
     <div className="quiz-grid">
-      <section className="panel question-panel">
+      <section className="panel question-panel" key={question.id}>
         <div className="question-meta">
           <span>Soal {session.index + 1} / {session.items.length}</span>
           {!isExam && <span>{difficultyNames[question.difficulty]}{first.has(question.id) && !locked ? ' · Pernah dicoba' : ''}</span>}
+          <QuestionTimer sessionId={session.id} questionId={question.id} locked={locked}
+            stored={session.questionTimes?.[question.id] ?? 0} read={readQuestionClock} />
           <button className="link mark" aria-pressed={isExam ? session.flags.includes(question.id) : bookmarked}
             onClick={() => isExam ? onFlag(question.id) : onBookmark(question.id)}>
             {isExam ? session.flags.includes(question.id) ? 'Bertanda ⚑' : 'Tandai ⚐' : bookmarked ? 'Tersimpan ★' : 'Simpan ☆'}
@@ -567,8 +665,9 @@ function Result({ session, firstExam, onBookmark, onReview, bookmarks, goHome }:
       {session.items.map((entry, index) => {
         if (session.mode !== 'exam' && !session.locked.includes(entry.questionId)) return null
         const q = lookup.get(entry.questionId)!
+        const time = session.questionTimes?.[q.id]
         return <details className="review-item" key={q.id} onToggle={event => { if (event.currentTarget.open) onReview(q.id) }}>
-          <summary>{index + 1}. {q.stem}</summary>
+          <summary>{index + 1}. {q.stem}{time !== undefined && <span className="review-time">Waktu soal {duration(Math.floor(time / 1000))}</span>}</summary>
           {figures[q.id] && <QuestionFigure figure={figures[q.id]} language={q.language} />}
           <Explanation question={q} selected={session.locked.includes(q.id) ? session.answers[q.id]?.optionId : undefined} order={entry.options} />
           <button className="soft" onClick={() => onBookmark(q.id)}>{bookmarks.includes(q.id) ? 'Hapus penanda' : 'Simpan penanda'}</button>

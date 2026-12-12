@@ -100,10 +100,11 @@ test('mixed practice enforces source separation and exports and restores progres
   await page.getByLabel('Jumlah soal').fill('999')
   await expect(page.getByText('Tersedia maksimal 210 soal unik.')).toBeVisible()
   await page.getByRole('button', { name: 'Mulai campuran' }).click()
-  let stored = await progress(page)
-  expect(stored.active.items).toHaveLength(210)
-  expect(stored.active.items.every(item => lookup.get(item.questionId).bank === 'practice')).toBe(true)
+  const started = await progress(page)
+  expect(started.active.items).toHaveLength(210)
+  expect(started.active.items.every(item => lookup.get(item.questionId).bank === 'practice')).toBe(true)
   await go(page, 'Ringkasan')
+  const stored = await progress(page)
   const [download] = await Promise.all([
     page.waitForEvent('download'),
     page.getByRole('button', { name: 'Ekspor progres' }).click(),
@@ -117,4 +118,49 @@ test('mixed practice enforces source separation and exports and restores progres
   await page.getByRole('dialog').getByRole('button', { name: 'Lanjutkan' }).click()
   await expect(page.getByText('Progres berhasil diimpor.')).toBeVisible()
   expect(await progress(page)).toEqual(stored)
+})
+
+test('question time accumulates after navigation and refresh and stops on lock', async ({ page }) => {
+  await page.clock.install()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await go(page, 'Latihan')
+  await page.getByRole('article').filter({ hasText: 'Pemodelan Spasial' }).getByRole('button').click()
+  const first = (await progress(page)).active.items[0].questionId
+  const timer = page.getByRole('timer', { name: 'Waktu soal' })
+  await expect(timer).toBeVisible()
+  await expect(page.locator('.question-panel')).toHaveCSS('animation-name', 'none')
+  await page.clock.fastForward(5_000)
+  await expect(timer).toContainText('00:05')
+  await page.getByRole('button', { name: /Berikutnya/ }).click()
+  expect((await progress(page)).active.questionTimes[first]).toBeGreaterThanOrEqual(5_000)
+  await expect(timer).toContainText('00:00')
+  await page.getByRole('button', { name: /Sebelumnya/ }).click()
+  await page.clock.fastForward(3_000)
+  await page.reload()
+  await resume(page)
+  await expect(timer).toContainText('00:08')
+  await choices(page).first().click()
+  await page.getByRole('button', { name: 'Kunci jawaban' }).click()
+  const lockedTime = await timer.textContent()
+  await page.clock.fastForward(8_000)
+  await expect(timer).toHaveText(lockedTime)
+})
+
+test('separate browser profiles on the same website have separate progress', async ({ page, browser }) => {
+  await page.goto('/')
+  await go(page, 'Latihan')
+  await page.getByRole('article').filter({ hasText: 'Pemodelan Spasial' }).getByRole('button').click()
+  await choices(page).first().click()
+  await page.getByRole('button', { name: 'Kunci jawaban' }).click()
+  const friend = await browser.newContext()
+  try {
+    const other = await friend.newPage()
+    await other.goto(page.url())
+    await expect(other.getByRole('heading', { name: /Analisis Spasial/ })).toBeVisible()
+    expect((await progress(other)).active).toBeNull()
+    expect((await progress(page)).attempts).toHaveLength(1)
+  } finally {
+    await friend.close()
+  }
 })

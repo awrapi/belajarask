@@ -17,6 +17,7 @@ export type Session = {
   answers: Record<string, Answer>
   locked: string[]
   flags: string[]
+  questionTimes?: Record<string, number>
 }
 export type State = {
   version: 1
@@ -55,7 +56,7 @@ export function makeSession(questions: readonly Question[], mode: Mode, title: s
     id: globalThis.crypto.randomUUID(), mode, title, index: 0, createdAt: now,
     deadline: duration === null ? null : now + duration * 60_000, finishedAt: null,
     items: shuffle(questions).map(q => ({ questionId: q.id, options: shuffle(q.options.map(o => o.id)) })),
-    answers: {}, locked: [], flags: [],
+    answers: {}, locked: [], flags: [], questionTimes: {},
   }
 }
 
@@ -105,6 +106,20 @@ export function recordAnswer(state: State, questionId: string, answer: Answer, n
   const item = active.items.find(item => item.questionId === questionId)
   if (!item?.options.includes(answer.optionId)) return state
   return { ...state, active: { ...active, answers: { ...active.answers, [questionId]: answer } } }
+}
+
+export function questionElapsed(session: Session, questionId: string, startedAt: number | undefined, now = Date.now()) {
+  const stored = session.questionTimes?.[questionId] ?? 0
+  if (startedAt === undefined || session.finishedAt !== null || session.locked.includes(questionId)) return stored
+  return stored + Math.max(0, Math.min(now, session.deadline ?? now) - startedAt)
+}
+
+export function recordQuestionTime(state: State, sessionId: string, questionId: string, startedAt: number, now = Date.now()): State {
+  const session = state.active
+  if (!session || session.id !== sessionId || session.items[session.index]?.questionId !== questionId) return state
+  const elapsed = questionElapsed(session, questionId, startedAt, now)
+  if (elapsed === (session.questionTimes?.[questionId] ?? 0)) return state
+  return { ...state, active: { ...session, questionTimes: { ...session.questionTimes, [questionId]: elapsed } } }
 }
 
 function attemptFor(session: Session, id: string, lookup: Lookup, now: number): Attempt | null {
@@ -172,6 +187,8 @@ export function restore(raw: string | null, lookup: Lookup): State {
       knownIds(s.locked) && knownIds(s.flags) && s.flags.every(id => ids.includes(id)) &&
       Boolean(s.answers && typeof s.answers === 'object' && !Array.isArray(s.answers)) &&
       Object.entries(s.answers).every(([id, answer]) => ids.includes(id) && validAnswer(id, answer)) &&
+      (s.questionTimes === undefined || Boolean(s.questionTimes && typeof s.questionTimes === 'object' && !Array.isArray(s.questionTimes) &&
+        Object.entries(s.questionTimes).every(([id, time]) => ids.includes(id) && Number.isSafeInteger(time) && time >= 0))) &&
       s.locked.every(id => ids.includes(id) && Boolean(s.answers[id]))
   }
   if (!state || state.version !== 1 || !knownIds(state.bookmarks) || !knownIds(state.reviewed) ||

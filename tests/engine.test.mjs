@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { bank, lookup } from '../scripts/load-bank.mjs'
-import { emptyState, expired, finish, firstAttempts, grade, lockAnswer, makeSession, mixedPool, recordAnswer, restore, shuffle, weaknessPool } from '../src/engine.ts'
+import { emptyState, expired, finish, firstAttempts, grade, lockAnswer, makeSession, mixedPool, questionElapsed, recordAnswer, recordQuestionTime, restore, shuffle, weaknessPool } from '../src/engine.ts'
 
 const practice = bank.filter(q => q.bank === 'practice')
 const holdout = bank.filter(q => q.bank === 'holdout')
@@ -85,4 +85,24 @@ test('invalid state and invalid session composition are rejected', () => {
   const state = attach(makeSession(practice.slice(0, 3), 'mixed', 'Campur', null))
   state.active.items[0].options = ['o1', 'o1', 'o3', 'o4']
   assert.throws(() => restore(JSON.stringify(state), lookup))
+})
+
+test('question timing accumulates revisits, caps at a deadline and survives legacy progress', () => {
+  const session = makeSession(holdout.slice(0, 2), 'exam', 'Simulasi', 1, 10_000)
+  const first = session.items[0].questionId
+  const second = session.items[1].questionId
+  let state = recordQuestionTime(attach(session), session.id, first, 11_000, 15_000)
+  assert.equal(questionElapsed(state.active, first, undefined, 20_000), 4_000)
+  assert.strictEqual(recordQuestionTime(state, session.id, second, 11_000, 15_000), state)
+  state = recordQuestionTime(state, session.id, first, 68_000, 75_000)
+  assert.equal(state.active.questionTimes[first], 6_000)
+  state = finish(state, lookup, 75_000)
+  assert.strictEqual(recordQuestionTime(state, session.id, first, 52_000, 60_000), state)
+  assert.equal(restore(JSON.stringify(state), lookup).active.questionTimes[first], 6_000)
+  const legacy = JSON.parse(JSON.stringify(state))
+  delete legacy.active.questionTimes
+  delete legacy.history[0].questionTimes
+  assert.deepEqual(restore(JSON.stringify(legacy), lookup), legacy)
+  legacy.active.questionTimes = { [first]: -1 }
+  assert.throws(() => restore(JSON.stringify(legacy), lookup))
 })
