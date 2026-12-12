@@ -1,0 +1,35 @@
+Model membuang karakteristik yang tidak relevan.|Pembuatan model tetap melibatkan asumsi.|Basis data dapat menyimpan atribut tanpa memodelkan hubungan keruangan.
+Jenis tutupan adalah kelas tanpa urutan.|Skor tersebut numerik kontinu.|Nama distrik adalah label tanpa peringkat.
+Overlay tidak menetapkan jangkauan 150 m.|Reklasifikasi tidak membentuk zona jarak.|Rasterisasi hanya mengubah representasi jalur.
+Union menerima bagian dari kedua himpunan dan bisa meloloskan kawasan lindung.|Selisih ini mempertahankan bagian kawasan lindung yang jauh dari jalan.|Irisan tersebut justru mempertahankan kawasan yang dilarang.
+Kode 1 masih berarti rawan.|Perkalian mempertahankan arah dan menghasilkan nilai 2.|Nilai awal 0 menjadi −1, padahal lokasi itu seharusnya lolos.
+Jitter menciptakan variasi acak tanpa pengukuran.|ID poligon tidak menyatakan tingkat drainase.|Luas poligon tidak mengukur drainase dalam kasus ini.
+Skor akses sudah tinggi untuk jarak pendek.|Penskalaan ulang tidak membalik preferensi lereng.|Jarak dan sudut memiliki satuan serta arah preferensi berbeda.
+Hasil itu memakai 0,25 untuk akses dan 0,75 untuk kesuburan.|Hasil itu memakai bobot yang sama.|Angka tersebut hanya menyalin skor akses.
+Penalti kecil masih bisa diimbangi akses tinggi.|Bobot positif yang kecil tidak memastikan eksklusi.|Rata-rata memungkinkan kriteria lain mengompensasi larangan.
+50% hanya memperhitungkan perubahan C.|60% adalah fraksi penurunan, bukan sisa erosi.|80% hanya memperhitungkan perubahan P.
+Reklasifikasi mengelompokkan erosi lokal tanpa menghitung material yang sampai.|Erosivitas tambahan belum menentukan pengendapan dan transport.|Perubahan satuan tidak memodelkan perjalanan sedimen.
+Penyimpanan tidak menghitung keadaan antara dua waktu.|Luas gabungan menghapus urutan terjadinya genangan.|Perbandingan luas merangkum dua hasil tanpa memodelkan proses antara keduanya.
+Angka empat memasukkan semua tetangga diagonal.|Tiga tetangga diagonal berada di luar aturan.|Satu tetangga berbagi tepi memang sudah basah.
+B belum dapat memakai kondisi baru A dalam langkah sinkron yang sama.|B belum memenuhi ambang sedangkan A sudah.|A sudah punya dua tetangga basah pada waktu t.
+Jarak saja tidak menyimpan keadaan individu.|Aturan sel seragam tidak mewakili pilihan tiap penduduk.|Kepadatan desa tidak menjelaskan rute yang dipilih.
+Keadaan tahun sebelumnya tidak dipakai sebagai masukan.|Tidak ada aturan perubahan keadaan antar sel.|Tidak ada unit individu yang mengambil keputusan.
+Luaran peta juga bisa berasal dari persamaan proses.|Jumlah aplikasi tidak menentukan dimensi waktu model.|Raster adalah bentuk representasi, sedangkan CA mensyaratkan aturan transisi.
+0,444 adalah bobot komplemen bagi kesuburan.|Bobot sama masih memberi keunggulan B.|Dengan 0,750 akses, A sudah lebih tinggi daripada B.
+Lolos tanpa observasi berarti diasumsikan memenuhi kriteria.|Nol asli mencampur kegagalan terukur dengan data kosong.|Kedua raster mengukur kriteria berbeda sehingga nilainya tidak dapat saling digantikan.
+Fungsi naik akan memihak lokasi yang terlalu jauh.|Fungsi turun akan memihak lokasi yang terlalu dekat.|Kelas jalan saja tidak menangkap dua dampak yang bergantung jarak.
+Pengali 0,65 menjumlahkan reduksi Y dan melekatkannya pada X.|Pengali 0,70 hanya berlaku bagi X.|Pengali Y adalah produk 0,80 dan 0,85, bukan jumlah penurunannya.
+Kesesuaian tinggi tidak memenuhi syarat tetangga urban.|Menunggu tidak mengubah grid jika semua langkah gagal menghasilkan urban.|Sel tepi tetap memerlukan tetangga urban sesuai aturan.
+Mask input membuang variasi fisik sebelum perkalian.|Skor ordinal dan penjumlahan mengganti persamaan erosi.|Rerata DAS tidak dapat menunjukkan area yang melebihi ambang.
+Peta dasar tidak mengubah arah gerak minyak.|Legenda mengubah penyajian, bukan adveksi.|Sensitivitas pantai menilai dampak dan bukan vektor pergerakan minyak.
+Resolusi warna tidak mengubah derajat menjadi meter.|Skala tampilan tidak mengganti satuan koordinat.|Union tidak menerapkan batas jarak.
+Bobot setara adalah satu skenario, sehingga peringkatnya belum tentu stabil.|Ketidakstabilan posisi pertama masih menyisakan lokasi yang konsisten baik.|Peringkat ordinal tidak menunjukkan peluang ataupun jarak antara peringkat.
+Agregat luas bisa sama walau pilihan individu berbeda.|Jumlah sel tidak menguji proses relokasi.|Legenda hanya memengaruhi penyajian hasil.
+Piksel output tidak menentukan akurasi posisi sumber.|Sel kecil yang berasal dari satu sel besar bukan bukti independen.|Resampling tidak mengurangi ketidakpastian lokasi batas yang asli.
+Memperhalus piksel tidak menguji erosi aktual.|Warna peta tidak memberi nilai referensi lapangan.|Rerata area awal tidak menguji kecocokan pada domain target.
+Interval 10 menit membuat kecepatan turun menjadi 5 m/menit.|Interval 20 menit membuat kecepatan menjadi 2,5 m/menit.|Interval 2,5 menit membuat kecepatan menjadi 20 m/menit.
+Minimum mensyaratkan dekat air dan habitat sekaligus.|Faktor B justru memilih area terbangun.|Minimum dan B memaksa kedua akses sekaligus dan tetap memilih area terbangun.
+Bobot tambahan memperkuat penghitungan berulang.|Menghilangkan keselamatan tidak menguji keseimbangan antar kriteria.|Standardisasi nilai tidak mengubah bobot total konsep akses.
+Rata-rata 20 menganggap kedua petak sama luas.|Nilai 200 berasal dari laju tak berbobot dikali luas total.|Penjumlahan laju 30+10 tidak bisa diterapkan sebagai laju gabungan.
+Satu sel hutan dapat menyentuh beberapa sisi sehingga terjadi hitung ganda.|Jumlah urban tidak menunjukkan kontak dengan hutan.|Luas hutan tidak mengidentifikasi sel yang bersisian dengan urban.
+Overlay input tetap menghasilkan snapshot identik tanpa perkembangan.|Rerata tidak mempertahankan urutan transisi atau keterhubungan habitat.|Erosi tidak mengukur isolasi habitat.

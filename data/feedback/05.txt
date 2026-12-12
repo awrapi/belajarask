@@ -1,0 +1,35 @@
+Multinomial bersama berguna jika kategori tujuan lebih dari dua.|Regresi linear langsung dapat menghasilkan angka di luar rentang peluang.|Targetnya kejadian biner, bukan luas yang kontinu.
+1−p adalah peluang kejadian komplemen.|Ekspresi logaritmik adalah logit.|Kebalikan peluang bukan rasio peluang kejadian terhadap komplemennya.
+Koefisien diperoleh dari fitting dengan prediktor.|Kode nominal tetap tidak berurutan setelah tabulasi silang.|Proyeksi lokasi perlu informasi prediktor dan alokasi.
+z=0 merupakan log odds nol, bukan probabilitas nol.|Probabilitas satu tidak terjadi pada logit nol.|Peluang 0,25 sesuai odds 1/3, bukan 1.
+0,80 adalah probabilitas, bukan odds.|1,25 adalah 1/p.|0,25 adalah odds kejadian kebalikan.
+Probabilitas naik dan turun searah dengan log odds.|Perubahan peluang per meter bergantung posisi awal pada kurva.|Variabel respons dalam data tidak berubah karena koefisien.
+Model hutan–kebun mengabaikan kategori tujuan permukiman.|Perbedaan kode tidak mengukur jarak antara kategori.|Pearson tidak memberi distribusi probabilitas tiga kategori nominal.
+Sel kebun awal berada di luar populasi sawah awal.|Sel permukiman awal tidak berpeluang mengalami konversi dari sawah.|Sawah yang menjadi permukiman diberi label 1.
+0,25 adalah peluang komplemen.|0,33 adalah kebalikan odds, belum dikonversi ke peluang.|0,69 bukan hasil konversi odds 3 melalui o/(1+o).
+Data masa depan dapat membocorkan informasi target.|ID sel tidak mengukur jarak ke permukiman.|Target tujuan adalah kejadian yang ingin diprediksi.
+Legenda sama tidak memperbaiki pergeseran alignment.|Rata-rata wilayah menghapus variasi jarak antar lokasi.|Histogram tidak menguji apakah nilai berpasangan di lokasi sama.
+Piksel kedua 0,48 berada di bawah ambang.|Piksel pertama yang melewati ambang, sehingga arah opsi ini terbalik.|Piksel pertama 0,62 memenuhi batas 0,60.
+2,718 adalah odds lokasi dekat dibagi odds lokasi jauh.|Penurunan odds tidak diperoleh dengan mengurangi fraksi jarak.|250 m dikalikan koefisien pada skala logit, lalu dieksponensialkan.
+0,119 akan sesuai logit sekitar −2, bukan hasil substitusi penuh.|0,881 akan sesuai logit sekitar +2.|0,000 adalah logit yang dihitung, belum diubah menjadi probabilitas.
+Di ekor kurva, peluang berubah lebih kecil walau faktor odds sama.|Transform logit nonlinear sehingga perbedaan logit yang sama tidak memberi perubahan p yang sama.|Keduanya dapat dibandingkan dengan mengubah nilai sebelum dan sesudah melalui fungsi logistik.
+22,2% memakai pembagi 90 dengan membuang tujuan kebun.|28,6% membagi jumlah ke urban dengan yang tetap sawah.|30% menambahkan tujuan kebun dan urban.
+Ukuran piksel bukan pengganti interval pengujian baru.|Sampel terdekat tetap berasal dari periode yang sama.|Performa fitting cenderung memberikan penilaian yang terlalu optimistis.
+Waktu konstruksi menimbulkan masalah ketersediaan, bukan pembulatan.|Satuan meter dapat digunakan secara konsisten dengan koefisien.|PA dan UA adalah metrik klasifikasi, bukan penyebab kebocoran.
+Satu piksel tidak dapat menerima dua tujuan eksklusif sekaligus.|Peluang 0,7 berarti kemungkinan, bukan kepastian.|Prediksi p di atas 0,5 valid secara individu dalam model biner.
+Tanda negatif menunjukkan arah perubahan, bukan peringkat kepentingan.|Pembalikan tanda tidak membuat satuan setara.|Transform logit tidak menstandarkan prediktor.
+Luas total saja tidak mengetahui apakah sel terpilih benar.|Banyaknya percobaan model tidak menunjukkan ketepatan lokasi.|Rasio nilai parameter itu tidak mengukur overlap dengan referensi.
+Ambang 0,4 dapat memilih terlalu banyak atau terlalu sedikit.|Melaporkan 400 tetap keliru bila hanya 170 sel diambil.|Perubahan skala seragam tidak menjamin jumlah sel yang melampaui ambang.
+Pergeseran sistematis lebih terlihat di batas daripada di interior acak.|Konversi yang jauh dari semua batas tidak menghasilkan strip paralel.|Overlap interior hutan umumnya tetap saat bergeser satu sel.
+40% bukan kecocokan dengan prediksi 80%.|Kalibrasi buruk pada satu band belum membuktikan ranking terbalik.|Ambang 0,5 tidak memperbaiki kesesuaian probabilitas dengan frekuensi aktual.
+e⁻⁰·⁹ hanya memasukkan perubahan jarak.|e⁰·⁹ hanya memasukkan perubahan kepadatan.|e¹·⁸ memperlakukan kedua pengaruh sebagai positif.
+Perubahan tanda model bukan bukti perubahan hubungan sebab-akibat.|Kolinearitas tidak menetapkan probabilitas sama dengan observasi.|Prediktor berkorelasi dapat dimasukkan, tetapi interpretasi individual menjadi sulit.
+Odds awal 2 memberi p=2/3, dan odds berhingga tidak memberi p=1.|Menggandakan odds tidak membuat peluang konversi turun.|Opsi ini memulai dari odds 1/2, bukan 2.
+Mengubah Y akan melanggar data historis yang benar-benar diamati.|Menghapus pengaruh jarak di semua lahan melampaui aturan skenario sawah irigasi.|Peluang 0,5 masih memungkinkan alokasi dan tidak mengekspresikan larangan.
+Menyeimbangkan kelas tidak menyelesaikan populasi kontrol yang keliru.|Menghapus sel yang tetap menghilangkan pembanding pada populasi sasaran.|Sel di luar hutan awal tidak dapat mengalami forest loss dengan definisi itu.
+Pembanding yang relevan mengikuti prevalensi dan tujuan deteksi, bukan otomatis 50%.|OA 97% tetap dapat muncul saat konversi tidak pernah dideteksi.|Specificity hanya memberi informasi kelas tetap.
+−0,223 adalah ln(0,8), bukan log odds dari 0,2.|Tanda logit untuk peluang di bawah 0,5 seharusnya negatif.|Peluang 0,2 tidak memenuhi ambang 0,3.
+Nilai ini membagi 1000 ketika satu unit baru mencakup 1000 meter.|Mempertahankan koefisien lama akan mengecilkan efek jarak setelah konversi.|Pergantian satuan tidak membalik hubungan negatif.
+Hutan juga menerima 15 ha dari kebun, jadi bersihnya nol.|Kebun menerima luas yang sama dengan yang dilepas.|Luas tetap dapat menyembunyikan pertukaran kelas di lokasi berbeda.
+Pembagi PA dan UA ditukar.|64% adalah commission kandidat, bukan UA.|40% adalah omission referensi, bukan UA.
+Perataan peluang antar skenario menghapus perbedaan intervensi.|Peluang penggunaan lahan tidak langsung mengukur koefisien limpasan.|Memakai peta identik pada kedua skenario tidak menguji pengaruh distribusi perubahan.

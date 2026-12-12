@@ -1,0 +1,35 @@
+Hazard adalah kejadian atau tren yang dapat menimbulkan dampak.|Sensitivitas merujuk besarnya respons sawah terhadap kekeringan.|Kapasitas adalah kemampuan menyesuaikan diri atau merespons.
+Bahaya dan paparan berinteraksi dengan kerentanan untuk membentuk risiko.|Peluang bahaya bagian dari karakterisasi hazard, bukan kapasitas.|Presipitasi adalah sinyal iklim, bukan komponen internal kerentanan.
+Kedalaman bit berhubungan dengan resolusi radiometrik.|Warna diterapkan sesudah penilaian dan tidak menunjukkan mekanisme dampak.|Satu koordinat tidak mengidentifikasi kerentanan kelompok atau pemicu bahaya.
+Pada AR5 sinyal curah hujan tetap bahaya, bukan kemampuan merespons.|Sensitivitas internal sistem berbeda dari pemicu iklim eksternal.|Kerentanan AR4 merupakan hasil gabungan, bukan nama defisit hujan.
+Petani dan aset tetap berada pada lokasi yang sama.|Cadangan air tidak mengubah prakiraan hujan.|Fisiologi terhadap suhu tidak diuji dalam skenario penyediaan air.
+Warna adalah keputusan komunikasi setelah kerangka analisis.|Indikator yang tersedia belum tentu sesuai dengan dampak yang dipilih.|Jumlah grafik tidak menentukan mekanisme yang akan diukur.
+0,60 membagi 30 dengan 50 tanpa mengurangi minimum.|0,40 bukan hasil pembagian selisih 20 terhadap rentang 40.|0,75 dapat muncul bila memilih pembagi lain yang bukan rentang yang ditetapkan.
+0,75 adalah kapasitas asli. Untuk kekurangan kapasitas arah harus dibalik.|1,75 justru menambah kapasitas pada satu dan keluar dari rentang.|−0,75 memberi arah menurun tetapi keluar dari skala 0–1.
+22.000 positif berasal dari kebutuhan dikurangi pasokan.|202.000 adalah jumlah pasokan dan kebutuhan, bukan selisih.|Menjumlahkan keduanya tidak menunjukkan surplus atau defisit.
+Hujan maksimum mengkarakterisasi pemicu bahaya.|Struktur rumah memengaruhi besarnya dampak pada rumah yang sudah terpapar.|Waktu pemulihan memberi informasi kemampuan merespons, bukan jumlah penduduk terpapar.
+0,50 adalah rata-rata dua masukan.|1,00 adalah penjumlahan komponen.|0,60 hanya merepresentasikan nilai hazard.
+0,47 adalah mean tak berbobot yang dibulatkan.|0,45 dapat terjadi bila bobot 0,50 diberikan ke skor tengah.|0,60 mengabaikan distribusi bobot pada skor rendah.
+Varietas peka mengubah respons terhadap bahaya tanpa mengubah keberadaan aset.|Frekuensi hazard ditetapkan sama dalam soal.|Jumlah petani merupakan ukuran yang berbeda dari kemampuan mereka beradaptasi.
+Relokasi aset tidak mengubah banjir pada lingkup regional.|Sifat material tidak dinyatakan berubah.|Pemindahan klinik tidak mengubah proses penerbitan prakiraan.
+Kehilangan hasil muncul setelah tekanan air, dan tidak menimbulkan defisit hujan.|Stres tanaman terjadi setelah pemicu dan bukan penggerak langsung normalisasi curah hujan.|Kepadatan menunjukkan jumlah elemen terpapar, bukan penyebab hilangnya pasokan hujan.
+Hasil normalisasi tak berdimensi dan tidak menyeragamkan satuan fisik sumber.|Perbedaan batas justru dapat mengubah posisi relatif nilai yang sama.|Skor satu menunjuk maksimum referensi yang dapat berbeda antarperiode.
+Kepadatan adalah ukuran elemen terpapar. Tanda bahaya tidak ditentukan olehnya.|Satuan hujan tidak menyelesaikan redundansi indikator hunian.|Rumah dan penduduk merupakan elemen yang terpapar dalam contoh ini.
+Hasil fungsi perkalian dan rata-rata tertukar.|Nol hanya otomatis menganulir perkalian, bukan rata-rata.|Dalam produk, komponen lain tidak bisa mengompensasi faktor nol.
+Konversi ke persen mengubah skala, tetapi tidak mengurangi tumpang tindih konstruk.|Jabatan petani tidak langsung menentukan besaran fenomena iklim.|Menyeragamkan nilai menghapus variasi paparan atau ketergantungan yang nyata.
+Pasokan yang berlebih pada musim lain belum menjamin ketersediaan pada bulan kering.|Defisit bulanan mungkin valid meski agregat tahunan surplus.|Kebutuhan irigasi tetap menjadi bagian neraca dalam periode yang sesuai.
+Tanda dibalik karena menghitung kebutuhan dikurangi pasokan.|50 adalah jumlah besaran absolut lokal, bukan status total.|Nilai per wilayah harus berasal dari pasokan setempat dikurangi kebutuhan setempat.
+Luas radar bergantung pada skala dan urutan sumbu.|Warna agregat tidak menunjukkan faktor yang perlu ditangani.|Jumlah sumbu yang sama dapat menghasilkan bentuk dan prioritas berbeda.
+Kedua ukuran memiliki periode berbeda sehingga tidak dapat dikurangkan langsung.|Indeks ternormalisasi tidak lagi bersatuan m³.|Warna hanya mengomunikasikan kelas dari angka yang sudah diolah.
+Data hilang tidak memberi bukti tentang intensitas bahaya.|Kode nol menjadi bagian skor kuantitatif dan dapat mengubah hasil akhir.|Kapasitas nol memberi 1−ACI maksimum, sehingga menaikkan unsur kerentanan.
+Saat w=0,20, bobot E=0,60 sehingga B unggul pada perbedaan E.|Saat w=0,60 bobot H lebih besar, dan A unggul.|Saat w=0,80 E berbobot nol, dan A unggul pada bahaya.
+Perkalian tidak menghapus pengaruh yang hadir pada lebih dari satu faktor.|Kepadatan penduduk bukan masukan forcing meteorologis.|Permintaan air berpengaruh pada water status tetapi berbeda dari kejadian hujan.
+Status desa positif tidak memperhitungkan tidak adanya transfer antara grid.|Nilai 20 hanya menghitung satu dari dua kekurangan.|Nilai 60 adalah surplus grid A, bukan kebutuhan tambahan kedua grid defisit.
+Keuntungan bagi petani belum menangkap aset yang terpapar pelepasan.|Menambah nilai hazard kekeringan secara numerik tidak mendeskripsikan alasan banjir.|Rerata dapat menyembunyikan pertukaran risiko antara kelompok dan jenis bahaya.
+Presisi tampilan tidak menghilangkan sensitivitas terhadap bobot.|Mengganti label mengubah interpretasi, bukan menguji sensitivitas.|Bobot seragam tetap pilihan model dan belum tentu memberi prioritas stabil.
+Perubahan angka bisa terjadi hanya karena metode dan batas berubah.|Jumlah kelas lebih banyak tidak memulihkan kesetaraan definisi.|Warna berubah dapat disebabkan oleh gambar atau metode klasifikasi.
+Tanda positif berasal dari kebutuhan dikurangi pasokan.|Kesenjangan yang benar memakai kebutuhan total 80, bukan 89.|152 adalah penjumlahan pasokan dan kebutuhan.
+Kapasitas naik sehingga 1−kapasitas turun.|0,30 memakai bobot sensitivitas alih-alih bobot kapasitas.|0,42 hanya bagian sensitivitas dan tidak memuat komponen kapasitas.
+Luas tambahan yang tidak berisi aset tidak berkontribusi pada hitungan aset terpapar.|Sifat yang membuat aset rentan tidak ditentukan luas lahan kosong.|Paparan aset yang sama tidak meniadakan seluruh kemungkinan dampak lain.
+0,56 dan 0,525 melampaui ambang tinggi 0,50.|0,525 masih di atas ambang sehingga masa depan juga tinggi.|0,56 masih di atas ambang sehingga kondisi kini juga tinggi.
+Keandalan label yang tampil berhubungan dengan UA. PA rendah menunjukkan omission.|Mengganti paparan dengan hazard menghilangkan informasi aset yang bisa terkena.|Agregasi masih dapat membawa galat paparan ke peringkat risiko.

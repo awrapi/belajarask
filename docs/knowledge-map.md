@@ -1,0 +1,11 @@
+# Peta cakupan
+
+| Bab | Konsep dan halaman | Hubungan dan miskonsepsi yang diuji |
+|---|---|---|
+| 1 | Model statis dan GIS 2–4, kriteria/bobot/rank 5–8, persamaan kontinu dan RUSLE 9–10, dinamika, sel, CA, agen 11–16 | Mask berbeda dari faktor yang dapat dikompensasi. Peta beda waktu belum menunjukkan aturan transisi. Faktor RUSLE tanpa satuan bersama faktor berdimensi menentukan erosi per luas per waktu |
+| 2 | Tetangga/Tobler 20–28, I/C 29–34, semivarians/lag 35–39, nugget/sill/range 40–44, asumsi 45–46, residual dan model 47–54 | Bobot mendefinisikan skala. Rata-rata global menyembunyikan anomali lokal. Semivarians dalam satuan kuadrat. Stasioner dan isotropik merupakan asumsi berbeda |
+| 3 | Input/galat 57–65, lineage 66–71, posisi/skala 72–74, atribut/PA/UA/Kappa 75–77, kelengkapan/topologi/resolusi/waktu 78–82, standar 83–90 | Ketelitian diuji terhadap referensi sesuai tujuan. PA mengondisikan pada referensi, UA pada prediksi. Resolusi dan akurasi dapat bervariasi secara independen |
+| 4 | Banjir historis/skenario 93–94, statistik 95–97, hujan/DRO/regresi/R² 98–102, Weibull dan distribusi 103–105, GIS 106–107, skala data 109–110 | T dalam tahun untuk maksimum tahunan. Peluang empiris bergantung pada ranking menurun. Kecocokan, ramalan, dan identifikasi kausal berbeda |
+| 5 | LULC dan tabulasi silang 113–117, regresi biner/multinomial dan logit 118–120, fitting dan proyeksi 121–125, sawah dan pola transisi 126–129 | Tetapkan populasi piksel awal, selaraskan raster, pisahkan peluang dari klasifikasi, dan uji transfer ruang/waktu. Odds = p/(1−p) |
+| 6 | Model basin, cuaca, kontrol 133–142, losses 143–146, UH/Clark/baseflow 147–152, routing/diversion/reservoir 153–165, curah hujan dan DSS 166–174, run/hasil/limitasi 175–184 | UH mentransformasi hujan efektif. Routing meneruskan debit. Simpanan adalah integral selisih aliran. Hasil perlu dibandingkan dengan hidrograf observasi |
+| 7 | AR4/AR5 dan adaptasi 187–195, prosedur/indikator 196–203, bobot/komunikasi 204–208, SIDIK dan komponen 209–223, peta status 224–230 | Status = pasokan − kebutuhan pada unit dan periode seragam. Arah indikator kapasitas perlu dibalik saat membentuk indeks kerentanan. Peta status berbeda dari peta risiko |

@@ -1,0 +1,14 @@
+# Konvensi akademik
+
+- **Hlm. 5–8.** Materi memakai bobot untuk variasi relatif di dalam layer dan ranking untuk perbandingan lintas layer. Dalam soal agregasi, definisikan koefisien dan skala secara eksplisit.
+- **Hlm. 29–35.** Rentang Moran’s I dan Geary’s C dalam pengantar bersifat ilustratif. Bobot dan geometri menentukan batas yang dapat dicapai. Di bawah randomisasi dengan diagonal nol, pusat acuan Moran adalah −1/(n−1). Nilai dan signifikansi diuji terpisah. Untuk semivarians klasik, gunakan pasangan unik tanpa bobot dengan faktor 1/(2N).
+- **Hlm. 73–74.** Angka 0,3 mm untuk posisi, 0,5 mm untuk jarak, dan interval kontur M/2000 m digunakan sebagai konvensi latihan pada skala 1:M. Akurasi produk aktual perlu diuji.
+- **Hlm. 76–77.** Ikuti orientasi referensi dan prediksi yang tertulis. Hitung kesepakatan harapan dari marginal. Ambang interpretasi Kappa bergantung konteks.
+- **Hlm. 97, 101–102.** Regresi observasional dan R² mengukur hubungan atau kecocokan dalam konteks model. Persentase variasi terjelaskan tidak mengidentifikasi mekanisme sebab-akibat.
+- **Hlm. 109–110.** Kode nominal tidak mempunyai jarak numerik. Modus dan frekuensi cocok untuk nominal. Rata-rata kode nominal tidak bermakna.
+- **Hlm. 122.** Seleksi model logistik dalam contoh menyebut kriteria F dan T. Validasi formal bergantung metode estimasi, misalnya uji Wald atau likelihood-ratio pada regresi logistik. Soal fokus pada logit, peluang, data transisi dan validasi.
+- **Hlm. 135, 169–174.** Informasi versi, format dan daftar fitur mengikuti contoh historis. Soal menguji konsep hidrologi yang terlihat pada materi.
+- **Hlm. 187–195, 205, 209, 219–222.** AR5 memisahkan bahaya, paparan, dan kerentanan. Hlm. 219 membubuhkan label sensitivitas pada tabel paparan. Hlm. 205 dan 222 memberi contoh agregasi berbobot, sedangkan studi water status menggunakan bahaya × potensi dampak. Setiap soal hitungan menyatakan aturan agregasi yang dipakai.
+- **Hlm. 214–219.** Dapat terjadi tumpang tindih indikator, misalnya rasio petani untuk paparan dan ketergantungan. Hlm. 217 juga menyebut ambang pendidikan SD dan SMP dalam contoh yang sama. Soal mendefinisikan peran indikator sesuai rantai dampak dan menghindari meminta hafalan ambang yang bertentangan.
+
+Rujukan silang yang dipakai untuk memeriksa konsep inti meliputi rumus Moran dan peran matriks bobot, parameter Clark, dan diagram risiko AR5. [Esri · Global Moran’s I](https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-statistics/h-how-spatial-autocorrelation-moran-s-i-spatial-st.html) · [USACE · Clark Unit Hydrograph](https://www.hec.usace.army.mil/confluence/hmsdocs/hmstrm/transform/clark-unit-hydrograph-model) · [IPCC AR5 WGII · Summary for Policymakers](https://www.ipcc.ch/site/assets/uploads/2018/02/ar5_wgII_spm_en.pdf#page=6)

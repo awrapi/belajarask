@@ -1,0 +1,35 @@
+Temporal accuracy menilai kecocokan waktu, bukan rangkaian tahapan pengolahan.|Attribute accuracy menilai kebenaran nilai yang melekat pada fitur.|Resolusi spasial menilai rincian atau jarak sampling.
+Commission menambah fitur yang tidak ada pada referensi.|Displacement memindahkan fitur yang tercatat.|Kuantisasi mengatur tingkat nilai sensor.
+Band spektral tidak menentukan keterhubungan garis.|Isian kelas dapat lengkap walaupun ujung jaringan terputus.|Tanggal survei tidak langsung menentukan apakah simpul tersambung.
+Alamat tetap benar walau geometri bergeser.|Tidak ada informasi tentang ketidaksesuaian waktu.|Jumlah objek tidak berubah karena perpindahan centroid.
+12,5 m memakai 0,5 mm, yaitu konvensi jarak.|75 m salah satu orde saat mengubah mm menjadi m.|0,75 m juga salah satu orde saat konversi.
+12 m adalah contoh toleransi posisi horizontal pada skala tersebut.|Menggunakan faktor 1/1000 alih-alih 1/2000 memberi 40 m.|200 m terlalu besar satu orde.
+Penyalinan nilai tidak memperbaiki galat posisi observasi.|Piksel baru tidak menambah detail yang diukur.|Resampling dilakukan setelah akuisisi sehingga tanggal tetap.
+Spasial menyatakan jarak atau ukuran piksel.|Spektral menyatakan cakupan panjang gelombang.|Radiometrik menyatakan kepekaan terhadap intensitas.
+Ukuran font tidak berhubungan dengan waktu target klasifikasi.|CRS relevan untuk ukuran luas, tetapi tidak menyelesaikan beda tahun.|Bit depth tidak memberikan tanggal referensi yang sesuai.
+90% adalah PA hutan dengan pembagi 40.|80% adalah UA hutan dengan pembagi 45.|72% tidak sesuai dengan 87 klasifikasi tepat dari 100 sampel.
+75% mengondisikan pada semua piksel yang dipetakan forest.|80% memakai seluruh diagonal dan semua sampel.|56,25% bukan TP dibagi jumlah baris referensi forest.
+64% adalah PA karena menggunakan pembagi referensi.|20% adalah proporsi commission dari label hutan.|36% adalah omission untuk hutan referensi.
+Deskripsi itu sesuai UA rendah dan PA tinggi. Angka soal justru sebaliknya.|PA 50% hanya menemukan separuh. UA 95% berarti sebagian besar label benar.|Kedua statistik mengacu pada kelompok yang berbeda sehingga masing-masing tetap bermakna.
+0,80 adalah kesepakatan teramati sebelum koreksi.|0,50 adalah kesepakatan yang diharapkan dari marginal.|0,30 masih berupa selisih tanpa dibagi 1−pₑ.
+0,78 adalah OA.|0,62 adalah pₑ dari marginal.|0,16 baru pₒ−pₑ, belum dinormalisasi dengan 1−pₑ.
+Kappa 0,9 mengabaikan tingkat kesepakatan marginal yang juga 0,9.|Dua belas wetland salah diprediksi sehingga OA kurang dari satu.|10% adalah tingkat salah, bukan OA.
+10% adalah commission air, dengan pembagi 20 prediksi air.|12% membagi unit yang terlewat dengan semua sampel.|60% adalah PA air.
+OA bisa tinggi akibat kelas darat yang dominan.|UA menjawab keandalan label yang tampil, bukan cakupan air yang ada.|Mengeluarkan air menghilangkan kelas yang hendak dievaluasi.
+Palet tidak menyetarakan satuan luas.|ID dapat membantu join, tetapi bukan konversi area.|Tanggal tidak memecahkan perbedaan derajat kuadrat dan m².
+Tampilan peta terbit tidak menunjukkan cara menghitung kemiringan.|Dimensi berkas tidak memuat satuan vertikal atau algoritme.|Nama DEM dan warna kurang untuk mengulang proses dan reklasifikasi.
+Ambang luas bisa menghapus fitur sempit yang nyata.|Presisi angka tambahan tidak merapikan batas yang berbeda.|Kelas baru tidak membuktikan bahwa sliver merupakan fenomena nyata.
+Ukuran piksel dan geometri tanah ditentukan resolusi spasial.|Jumlah pita terkait rancangan spektral.|Jadwal kunjungan tidak berubah karena bit depth.
+Piksel sama tidak memastikan akurasi posisi atau band yang sama.|Kedalaman bit tidak membuat kanal NIR tersedia.|Revisit menentukan frekuensi, bukan panjang gelombang.
+Validasi skema tidak membuktikan inventaris objek lengkap.|Mengisi field tidak menambah segmen yang tidak direkam.|Akurasi posisi sungai utama tidak memberi informasi tentang cakupan anak sungai.
+Penambahan masuk pembagi referensi. PA terpengaruh.|Penyebut prediksi hutan tidak berubah sehingga UA tetap.|Tambahan false negative tanpa tambahan TP menurunkan PA.
+Kesepakatan sempurna dapat memberi OA satu tetapi belum menentukan κ.|Nol memerlukan penyebut yang bukan nol. Di sini pₑ=1.|Kappa memperhitungkan kesepakatan harapan, sementara OA hanya memakai observasi.
+Rata-rata sederhana memperlakukan kedua wilayah seolah masing-masing menutupi 50%.|Strata ditentukan kelas peta, sehingga bobot perlu berasal dari proporsi luas kelas peta.|UA darat mendekati OA jika dominan, tetapi kontribusi air masih ada.
+0,3×50.000 mm adalah 15.000 mm, bukan 1.500 mm.|Interval kontur berkaitan dengan tinggi, bukan akurasi horizontal jalan.|Resolusi output tidak memastikan akurasi sumber.
+Ganti format tidak menyelaraskan definisi kawasan industri.|Piksel lebih rapat tidak mengubah makna kategori.|Rentang warna mengatur tampilan saja.
+65% adalah rata-rata UA dua lokasi tanpa membobot jumlah prediksi.|80% hanya memakai lokasi A.|47% adalah proporsi label air yang keliru pada gabungan.
+18 m memakai konstanta untuk posisi, bukan jarak.|120 m tidak berasal dari konvensi 0,5 mm.|300 m muncul dari kesalahan mengubah milimeter menjadi meter.
+75% adalah PA A, dengan pembagi 80 objek referensi A.|82,5% adalah OA dari diagonal semua kelas.|30% membagi true positive A dengan seluruh sampel.
+Opsi ini menukar kedua hasil saat expected agreement berbeda.|Nilai tersebut masih berupa kesepakatan teramati dikurangi kesepakatan harapan.|OA yang sama dapat menghasilkan Kappa berbeda.
+Commission itu hanya dapat ditetapkan jika referensi 2019 memang bukan sawah.|Omission berarti sawah benar yang tidak muncul di peta, berbeda dari situasi ini.|Menghapus kelas sawah melenyapkan informasi transisi yang dibutuhkan.
+Prediktor tambahan tidak memperbaiki target yang mungkin salah registrasi.|Menghapus jarak jalan tidak memeriksa pergeseran batas.|Model multinomial tetap belajar dari label transisi yang bias jika salah registrasi.

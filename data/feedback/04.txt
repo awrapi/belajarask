@@ -1,0 +1,35 @@
+Bahaya memiliki urutan dari rendah ke tinggi sehingga ordinal.|Celsius memiliki interval bermakna dan titik nol konvensional.|Luas memiliki nol fisik dan rasio yang bermakna.
+Mengestimasi populasi dari sampel melibatkan inferensi.|Menguji dampak pengelolaan melibatkan inferensi.|Menduga peluang kejadian dari distribusi melampaui ringkasan data.
+R adalah prediktor bagi nilai DRO.|a adalah konstanta model, bukan hasil yang diprediksi.|b adalah perubahan DRO per satuan R.
+Rasio angka Celsius tidak menyatakan rasio suhu mutlak.|Nol Celsius bukan nol energi termal.|Pada 0°C materi masih berada di atas nol mutlak.
+Rerata 33,75 cm ditarik oleh nilai 100 cm.|Titik tengah ekstrem menjadi 55 cm dan bergantung langsung pada 100.|Rentang 90 cm mengukur sebaran, bukan letak pusat.
+10 mm menjumlah dua nilai besar tanpa ketiga hari terdekat.|5 mm hanya menjumlah t−1 dan t−2.|17 mm menjumlah semua enam hari.
+16 adalah selisih ditambah intersep yang seharusnya saling meniadakan.|18 mm adalah komponen 1,5R pada 12 mm, bukan selisih.|30 mm adalah komponen 1,5R pada 20 mm, bukan selisih.
+0,40 adalah SSE/SST dan belum diambil komplemennya.|Nilai 64 harus dibagi SST sebelum digunakan.|0,80 tidak mengikuti proporsi galat 64/160.
+Pasangan ini membagi dengan n, bukan n+1.|90% adalah komplemen peluang terlampaui.|Rank 1 akan memberi 2,5%, tetapi kejadian ini rank 4.
+Periode ulang menyatakan ekspektasi jangka panjang, bukan jadwal.|Di bawah stasioneritas, tahun ke-26 tidak otomatis memiliki peluang satu.|Kejadian berturut-turut mungkin terjadi walau peluang tahunannya rendah.
+0,96 adalah peluang tidak melebihi 80 mm.|0,80 berasal dari angka ambang dan bukan probabilitas yang diberikan.|Tidak ada alasan memakai median distribusi untuk ambang ini.
+Citra sekarang tidak bisa memvalidasi kejadian masa depan tertentu.|Citra tanpa deteksi genangan tidak menjadi referensi untuk kondisi banjir aktual.|Citra tertutup awan belum memberi jejak genangan yang dapat dibandingkan.
+R² fitting tidak menguji kecocokan untuk kejadian baru.|Kemiringan besar tidak memastikan prediksi lebih tepat.|Intersep kecil bukan ukuran kesalahan prediksi.
+Tidak ada identifikasi kausal dan R² tidak berlaku sebagai persentase setiap kejadian.|Varians residual bisa berasal dari berbagai sumber selain tutupan lahan.|Kovariat yang tidak dimasukkan dapat berperan sebagai perancu.
+R² kuadrat dari r pada model ini sehingga hasilnya positif.|Nilai absolut r bukan R². Tanda kemiringan mengikuti r.|R² benar, tetapi r negatif menunjukkan kemiringan negatif.
+Satu prediksi di luar domain tidak menentukan tanda seluruh prediksi in-sample.|Tanda intersep dan tanda kemiringan tidak harus sama.|Titik nol di luar domain dan tidak menggantikan evaluasi model pada sampel.
+150 berperingkat tiga dan memiliki T=2 tahun.|180 berperingkat satu dan memiliki T=6 tahun.|130 berperingkat empat dan memiliki T=1,5 tahun.
+30% menjumlah peluang tahunan tanpa mengoreksi kejadian berulang.|72,9% adalah peluang tidak pernah terlampaui.|10% hanya berlaku untuk satu tahun.
+Rank empiris terbesar hanya mewakili T=19 tahun menurut Weibull.|Observasi terbesar tidak otomatis punya periode 100 tahun.|Rerata kali rasio waktu bukan kuantil ekstrem distribusi.
+Kelas lain bisa berubah dengan arah berbeda.|Legenda sama membantu pembandingan tetapi belum menunjukkan perpindahan kelas.|Panjang periode dan satuan luas berbeda tanpa menghalangi perbandingan luas antar kelas.
+Urutan alfabet tidak menyatakan besaran selisih kelas.|Jumlah sampel tidak menentukan jarak antarkategori.|Tipe integer menyimpan kode, bukan ukuran tingkat bahaya.
+Penjumlahan harian masih menghasilkan satuan kedalaman.|Tidak ada dasar jendela terpendek selalu unggul.|DRO dapat dimodelkan memakai akumulasi hujan sesuai desain materi.
+Heteroskedastisitas tidak mengidentifikasi kausalitas.|Autokorelasi memerlukan informasi lokasi dan W.|Pola varians residual tidak mengharuskan kemiringan nol.
+Mengubah satuan secara konsisten tidak mengubah urutan.|Distribusi tetap dapat gagal mewakili perubahan dari tahun ke tahun.|Ranking bisa digunakan untuk deskripsi, tetapi peluang stabil memerlukan asumsi tambahan.
+Luas sama tidak menentukan permukiman terdampak.|Warna terbanyak tidak menunjukkan lokasi paparan.|Merata-ratakan peta mengaburkan lokasi yang berubah.
+Skor negatif membandingkan SSE model dengan acuan dan tidak menentukan tanda prediksi.|Model lebih buruk dari pengamatan berbasis mean, bukan 25% lebih baik.|Rasio 100/125 tidak sama dengan 1−SSE/SST.
+Rank B tiga kali lebih besar dan pembagi juga tiga kali lebih besar.|90% adalah peluang tidak terlampaui untuk kedua periode.|Opsi ini menggunakan rank 1 yang bukan rank ambang soal.
+Dependensi memengaruhi ketidakpastian dan tidak ditangani dengan mengecilkan slope.|Intersep tidak menghapus struktur spasial galat.|Median yang sama di semua lokasi menghilangkan variasi respons.
+Satuan hujan tetap dapat disetarakan sebelum dan setelah waduk.|Kesamaan legenda tidak memvalidasi hubungan hujan–limpasan.|Probabilitas dan debit dipengaruhi kondisi hidrologi tanpa perubahan batas administratif.
+Yang berubah adalah kode, bukan sifat fisik tanah.|Kode sewenang-wenang tidak mengestimasi urutan.|Besaran kode tidak mengukur besar efek pada kedalaman.
+20 mm belum memasukkan intersep 2 mm.|14,8 mm bukan hasil substitusi akumulasi lengkap R₄.|25 mm adalah input R₄, bukan prediksi DRO.
+80% adalah pendekatan 1−2p tanpa kejadian bisa terjadi dua kali.|90% berlaku untuk satu tahun tanpa kejadian.|19% adalah peluang setidaknya satu kali terlampaui.
+Omission dan commission pada opsi ini terbalik.|80 ha adalah seluruh luas prediksi, termasuk yang benar.|60 ha adalah irisan yang benar, bukan area terlewat.
+R² yang sama hanya menyamakan ringkasan galat kuadrat dalam konteks tertentu.|Kasus kecil tidak menguji tujuan rancangan ekstrem.|Menaikkan intersep secara seragam dapat memperburuk pola galat.
+Mengulang confusion matrix dari citra kalibrasi tetap menggunakan data yang sama.|Resolusi yang berbeda tidak menghasilkan bukti independen.|Warna overlay membantu tampilan tetapi tidak menambah observasi.

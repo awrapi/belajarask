@@ -1,0 +1,35 @@
+Model basin menyimpan elemen, konektivitas, dan parameter limpasan.|Model meteorologi menyimpan input cuaca, bukan jadwal komputasi run.|Gage menyediakan observasi pembanding untuk lokasi tertentu.
+Source memasukkan outflow ke jaringan tanpa inflow dari elemen hulu.|Junction menggabungkan aliran sekaligus bisa meneruskannya.|Reach mempunyai inflow dan outflow yang dirutekan.
+Hujan bruto belum dikurangi losses dan tidak selalu merata.|Persamaan UH menanggapi kedalaman hujan efektif, bukan besaran debit masukan.|Infiltrasi biasanya mengurangi excess yang masuk transform.
+Mengganti Basin Model berarti dapat mengganti proses atau jaringan, yang harus tetap.|Kontrol menjaga periode yang sama dalam skenario.|Gage observasi dipakai untuk pembandingan dan bukan pemaksaan hujan baru.
+Reservoir mewakili perubahan simpanan.|Source menambah aliran eksternal, tidak menggabungkan dua ruas.|Sink menampung aliran dan tidak meneruskannya pada sistem.
+11 mm mengurangi loss tetap untuk seluruh jam padahal berlaku setelah 15 menit.|15 mm hanya mengurangi initial loss.|16 mm mengurangi loss tetap untuk satu jam dan melewatkan initial loss.
+8 m³/s merupakan ordinat kedua setelah dikali dua, bukan maksimum.|6 m³/s adalah puncak sebelum amplitudo hujan digandakan.|24 m³/s menggandakan lagi puncak yang sudah dikalikan dua.
+R tidak mendefinisikan durasi pulsa hujan.|Konversi intensitas bergantung pada kedalaman dan durasi, bukan R.|Laju infiltrasi merupakan parameter loss, terpisah dari transform Clark.
+Penakar hujan mengukur input presipitasi.|Initial abstraction mengurangi hujan, bukan memasok aliran di luar event.|Transform limpasan langsung menggambarkan bagian cepat, bukan aliran lambat.
+Perhitungan loss menentukan excess sebelum aliran terbentuk.|Interpolasi penakar menyediakan hujan sebagai masukan.|Pilihan loss sub-DAS tidak meneruskan gelombang pada ruas tertentu.
+200 m³ mengalikan m³/s dengan 10 tanpa mengubah menit menjadi detik.|Inflow lebih besar daripada outflow, sehingga simpanan naik.|48.000 m³ menjumlah kedua debit sebelum mengalikan durasi.
+29 mm diperoleh jika bobot stasiun dibalik.|35 mm adalah mean dengan kedua bobot sama.|70 mm adalah jumlah kedua pengamatan tanpa pembobotan.
+Perubahan puncak bukan persentase perubahan volume event.|Selisih puncak bukan kehilangan tetap di setiap waktu.|Pergeseran waktu memang satu jam, tetapi puncak juga turun dari 60 menjadi 45.
+16 mengabaikan 2S₁/Δt dan hanya menghitung 10+14−8.|30 melewatkan pengurangan Q₁.|38 menambahkan Q₁, padahal harus dikurangkan.
+15 memakai UH pada indeks yang sama untuk kedua pulsa tanpa pergeseran.|10 hanya memasukkan pulsa pertama pada indeks 2.|11 menukar amplitudo pulsa pertama dan kedua.
+36 menjumlah puncak tiap ruas yang terjadi pada jam berbeda.|25 adalah debit gabungan pada jam kedua.|20 adalah debit gabungan pada jam pertama.
+Hietograf seragam mempertahankan rerata tetapi menghapus pergeseran pola hujan.|Debit outlet adalah respons, bukan pengganti pola hujan.|Interval yang lebih panjang justru menghilangkan informasi waktu tambahan.
+Puncak tidak memberi volume total event.|Potongan tiga jam hanya memberi volume parsial untuk observasi.|Konversi debit ke volume memerlukan integral waktu.
+Pemeriksaan satuan berguna, tetapi koreksi magnitudo saja tidak menjelaskan timing.|Storage akhir saja tidak menguji perjalanan gelombang.|Perubahan tampilan tidak mengubah aliran dalam jaringan.
+Loss yang turun meningkatkan bagian hujan efektif.|Hujan bruto sama tidak menyiratkan excess yang sama.|Durasi UH sama tidak memberi faktor pengurangan volume tetap.
+24 m³/s masuk ruas samping, bukan ruas utama.|80 m³/s adalah debit sebelum pembelokan.|104 m³/s menambahkan aliran yang justru dialihkan.
+Kondisi awal waduk tidak menentukan curah hujan masukan.|Elevasi dapat mengubah kapasitas dan outflow, bukan hanya tampilan.|Kurva dapat memberi outflow positif pada elevasi awal yang cukup tinggi.
+60 mm menjumlah bacaan kumulatif dan menghitung hujan lebih dari sekali.|Incremental 10 mm adalah satu interval, bukan total ketiganya.|Masing-masing format merepresentasikan total 30 mm dengan cara berbeda.
+Ikon merupakan tata letak diagram. Link aktual bisa berbeda.|Gage terdekat adalah sumber atau pembanding data dan tidak mengarahkan debit.|Legenda menjelaskan jenis elemen, bukan konektivitas hilir.
+Mengalikan puncak tidak mengonversi lama pulsa unit.|Bentuk file tidak mengoreksi perbedaan durasi.|Label sumbu waktu tidak mengubah respons konvolusi.
+Lag sederhana tidak menyelesaikan pengaruh muka air batas hilir.|Loss tidak menentukan profil muka air akibat pasang.|Debit puncak tanpa batas hilir dan geometri tidak menentukan profil muka air.
+Puncak yang cocok dapat menyembunyikan kesalahan volume dan resesi.|Loss lebih kecil belum terbukti lebih baik pada berbagai karakteristik respons.|Pengujian kembali pada puncak yang sama tidak memberi validasi tambahan.
+3600 m³ memakai total selisih kedua ujung tanpa dibagi dua.|Inflow lebih tinggi di kedua ujung sehingga storage naik.|2100 m³ memakai selisih pada akhir interval saja.
+Routing ruas hilir tidak mewakili perubahan waktu aliran di sub-DAS sebelum junction.|Spesifikasi waktu mengatur jendela simulasi, bukan parameter perjalanan.|Tabel diversion mengatur cabang aliran yang tidak ada pada kasus ini.
+Selisih debit puncak bukan besaran volume yang hilang.|Mean event menghapus puncak intensitas yang mungkin penting.|Format tampilan waktu tidak mengubah resolusi perhitungan.
+27 m³/s mengurangi baseflow dari komponen limpasan langsung.|35 m³/s hanya komponen cepat sebelum baseflow ditambahkan.|8 m³/s hanya komponen lambat.
+Volume masuk yang lebih besar membuat storage bertambah, bukan berkurang.|Soal meniadakan losses lateral. Air bisa masih tersimpan pada akhir jendela.|Selisih volume tidak menetapkan selisih debit puncak.
+Mengubah hujan mencampur pengaruh forcing dan perubahan basin.|Dengan basin yang sama, perubahan dapat dikaitkan dengan hujan, bukan tutupan lahan.|Interval berbeda juga dapat mengubah puncak dan menyulitkan atribusi.
+Pergeseran yang menyelaraskan dua puncak membuat penjumlahan serentak lebih besar atau sama.|Volume tetap dalam jendela event lengkap walau timing berubah.|Volume sama tidak menentukan nilai debit maksimum yang sama.
+Lokasi urban pada sub-DAS berbeda bisa menghasilkan parameter yang berbeda.|Kontras warna tidak menunjukkan seberapa representatif peta untuk analisis.|Hujan yang juga berubah mengaburkan efek tutupan lahan.

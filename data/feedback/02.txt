@@ -1,0 +1,35 @@
+Hubungan nitrogen dan fosfor melibatkan dua atribut.|Pasangan antarbulan mengukur dependensi temporal.|Rerata antarmetode tidak memasukkan hubungan tetangga.
+Moran global merangkum seluruh wilayah.|Geary global merangkum ketidakmiripan wilayah.|General G global tidak menunjukkan lokasi outlier high-low.
+Moran menurut lag menghasilkan correlogram.|Jarak adalah variabel sumbu x.|Rata-rata semua pengamatan bukan perbedaan berpasangan.
+B punya dua kontak horizontal dengan nilai sejenis.|Hanya satu grid memenuhi syarat seluruh kontak berbeda.|Grid A memberi contoh yang memenuhi syarat.
+Nilai dan lokasi tetap, tetapi pasangan yang ditinjau berubah.|Dua definisi memilih himpunan link yang berbeda.|Dalam W diagonal, diagonal memang didefinisikan sebagai tetangga.
+Nol hanya mendekati nilai harapan bagi n besar.|Tanda ekspektasi di bawah randomisasi negatif.|Pembaginya n−1, bukan n.
+Produk silang nilai terpusat digunakan Moran.|Penyimpangan terhadap mean global muncul di penyebut.|W dapat berasal dari jarak, tetapi numerator tetap memakai nilai atribut.
+20 adalah rerata selisih kuadrat tanpa faktor setengah.|4 ppm adalah rerata selisih dengan satuan asal.|8 ppm² tidak diperoleh dari rerata setengah kuadrat kedua pasangan.
+Jarak tepat 2 km termasuk bin pertama.|Jarak 4,1 km tidak termasuk karena melampaui cutoff.|Jarak 2 km tidak dibuang dari bin pertama.
+Kedua plateau secara eksplisit sama.|Limit di dekat lag nol adalah nugget dan tidak dinyatakan.|Range fitted tidak sama dengan jarak sampling.
+Sill adalah besar semivarians, sedangkan jarak maksimum bersatuan panjang.|Variasi jarak sangat kecil justru dapat menjelaskan nugget.|Range spasial tidak ditetapkan dari interval waktu pencatatan.
+Koordinat tanpa atribut tidak mengukur suhu tersisa.|Indeks elevasi menguji variabel penjelas, bukan galat setelah tren.|Histogram membuang posisi dan struktur spasial.
+Produk tetangga tidak negatif karena simpul tengah berdeviasi nol.|Produk tetangga tidak positif karena alasan yang sama.|I=−1 akan memerlukan kontribusi berlawanan yang tidak ada pada kedua sisi.
+Nilai −0,05 lebih tinggi dari −0,20 dan p besar.|Ekspektasinya −0,20, sehingga tidak sama.|p=0,48 tidak menandakan signifikansi pada ambang umum.
+0,75 muncul bila numerator hanya satu arah sementara S₀ dua arah.|C=1 adalah acuan ketidakbergantungan, bukan hasil data ini.|3,00 mengabaikan faktor 2 di penyebut.
+Ragam global tidak menilai pasangan di perbatasan tertentu.|Expected I hanya bergantung ukuran sampel dalam acuan ini.|Korelasi dua atribut bukan ukuran perubahan atribut yang sama lintas batas.
+8 adalah rata-rata dua estimasi tanpa memperhitungkan jumlah pasangan.|16 menjumlahkan dua mean alih-alih menggabungkan data pasangan.|20 dua kali nilai yang benar dan mengabaikan faktor setengah.
+Mengubah sill menyembunyikan pengaruh titik tanpa memeriksa validitasnya.|Batas sumbu hanya mengubah tampilan dan tidak mengubah estimasi.|Rerata jarak tidak mengukur selisih kuadrat.
+Setelah mencapai sill, jarak itu tidak lagi menunjukkan struktur model.|Sill sama tidak memastikan kemiripan pada lag yang ditanyakan.|Nugget sama tidak meniadakan perbedaan range.
+Kedua plateau sama, sehingga tidak ada bukti perbedaan sill.|Isotropi memerlukan struktur menurut arah yang sama, termasuk range.|Perbedaan rerata antar arah tidak diuji dengan informasi yang diberikan.
+Maksimum empiris dengan sedikit pasangan bukan bukti plateau yang stabil.|Arah dan jarak adalah variabel berbeda.|Satu arah tidak menggantikan pemeriksaan arah lain.
+R² tanpa dimensi dan tidak membuktikan independensi.|Ketergantungan tidak mengharuskan tanda koefisien berubah.|Warna legenda tidak memengaruhi prosedur inferensi.
+Pola lokasi saja tidak menunjukkan korelasi atribut.|K pada lokasi tidak memeriksa residual.|K global merangkum konfigurasi titik dan tidak memilih klaster polutan.
+Geary global tetap merangkum seluruh wilayah.|Tambahan desimal tidak menguraikan kontribusi lokal.|Rata-rata menghapus informasi ketetanggaan.
+k tetap dapat menghasilkan radius yang berbeda.|Histogram atribut tidak menetapkan jarak koordinat tetangga.|Cara menggambar tidak memeriksa skala link.
+Nilai 1 berlaku untuk baris daun yang hanya punya satu tetangga.|Hanya baris pusat yang membagi bobot empat.|Empat nilai 1 pada pusat tidak menghasilkan jumlah baris 1.
+Variogram omnidirectional mencampur arah.|Menghapus pasangan dapat membuat distribusi jarak dan arah makin tak seimbang.|Fitting anisotropi tidak otomatis menghilangkan tren rata-rata.
+Pemisahan dalam lingkungan yang sama tidak menguji transfer jauh.|Uji terdekat justru memaksimalkan ketergantungan dengan data latih.|Prediksi in-sample cenderung memberi penilaian optimistis.
+8 adalah sill total, yaitu termasuk nugget.|Menambahkan 2 menghitung nugget dua kali.|33,3% memakai partial sill sebagai pembagi.
+Besaran I lintas W belum menetapkan seberapa ekstrem nilainya bagi distribusi masing-masing.|Tidak adanya laporan tidak menentukan arah signifikansi.|Signifikansi satu skala tidak mewakili definisi ketetanggaan lainnya.
+4,67 adalah rerata kuadrat tanpa faktor setengah.|Satuan semivarians adalah (mg/L)².|7 memakai setengah jumlah tanpa dibagi banyaknya pasangan.
+Lokasi tetap. Yang ditukar adalah nilainya.|Momen marginal tetap karena histogram sama.|Matriks jarak tidak menggunakan nilai atribut yang ditukar.
+Faktor 10 juga muncul di S₀ dan membatalkan pengali numerator.|Normalisasi S₀ berlaku pada Geary juga.|Normalisasi S₀ berlaku pada Moran juga.
+Kurva memang bergerak berlawanan karena mengukur aspek berbeda.|Nugget merujuk lag yang mendekati nol.|Kemiripan rata-rata pada lag pendek bukan kesamaan semua nilai.
+R² split acak dapat optimistis akibat ketergantungan antarlokasi.|Residual lemah tidak menjamin akurasi pada DAS tertahan.|R² dan Moran mengukur besaran berbeda dan tidak dijumlahkan begitu saja.
